@@ -1,0 +1,11 @@
+{{ define "main" }}
+<article class="max-w-3xl mx-auto px-4 py-16">
+  <a href="{{ .Parent.RelPermalink }}" class="text-sm text-indigo-600">← {{ .Parent.Title }}</a>
+  <h1 class="text-3xl font-bold mt-3">{{ .Title }}</h1>
+  {{ if not .Date.IsZero }}<time class="text-sm text-gray-400">{{ .Date.Format "02/01/2006" }}</time>{{ end }}
+  {{ with .Params.image }}
+    <img src="{{ . }}" alt="{{ $.Title }}" class="mt-6 rounded-lg w-full">
+  {{ end }}
+  <div class="mt-6 space-y-4 leading-relaxed text-gray-700">{{ .Content }}</div>
+</article>
+{{ end }}

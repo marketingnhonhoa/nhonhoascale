@@ -1,0 +1,13 @@
+baseURL = "https://nhonhoascale.com/"
+locale = "vi-VN"
+title = "Cân Nhơn Hòa – Cân đồng hồ lò xo, kéo, phễu thu nước"
+defaultContentLanguage = "vi"
+
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  company = "Công ty TNHH Sản xuất Cân Nhơn Hòa"
+  phone = "(84-28) 3726 9964"
+  email = "info@nhonhoascale.com.vn"
+  address = "514-516-518 Quốc Lộ 13, Phường Hiệp Bình, TP. Hồ Chí Minh"
+  description = "Cân đồng hồ lò xo, kéo đa dụng, phễu và hộp ga thu nước thương hiệu Nhơn Hòa – tiêu chuẩn ĐLVN & OIML R 76."

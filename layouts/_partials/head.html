@@ -1,0 +1,10 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $desc := .RawSummary | plainify | truncate 160 -}}
+{{- if not $desc -}}{{- $desc = .Site.Params.description -}}{{- end -}}
+<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} – Cân Nhơn Hòa{{ end }}</title>
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ $desc }}">
+<script src="https://cdn.tailwindcss.com"></script>

@@ -1,0 +1,48 @@
+{{ define "main" }}
+<section class="bg-indigo-600 text-white py-20 text-center px-4">
+  <h1 class="text-4xl font-bold">Cân đồng hồ lò xo Nhơn Hòa</h1>
+  <p class="mt-4 text-indigo-100 max-w-2xl mx-auto">{{ .Site.Params.description }}</p>
+</section>
+
+<section class="max-w-6xl mx-auto px-4 py-16">
+  <h2 class="text-2xl font-bold text-indigo-600 mb-6">Sản phẩm</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    {{ range where .Site.RegularPages "Section" "products" }}
+    <a href="{{ .RelPermalink }}" class="block bg-white rounded-lg shadow hover:shadow-lg transition overflow-hidden">
+      {{ with .Params.image }}
+        <img src="{{ . }}" alt="{{ $.Title }}" class="w-full h-40 object-cover">
+      {{ else }}
+        <div class="w-full h-40 bg-gray-200 flex items-center justify-center text-gray-500 text-sm px-2 text-center">{{ $.Title }}</div>
+      {{ end }}
+      <div class="p-5">
+        <h3 class="font-semibold">{{ .Title }}</h3>
+        <p class="text-sm text-gray-500 mt-2">{{ .RawSummary | plainify | truncate 110 }}</p>
+      </div>
+    </a>
+    {{ end }}
+  </div>
+</section>
+
+<section class="bg-white py-16 px-4">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-2xl font-bold text-indigo-600 mb-6">Tin tức</h2>
+    <div class="grid sm:grid-cols-3 gap-6">
+      {{ range first 3 (where .Site.RegularPages "Section" "blog") }}
+      <article class="border rounded-lg p-5">
+        {{ if not .Date.IsZero }}<time class="text-xs text-gray-400">{{ .Date.Format "02/01/2006" }}</time>{{ end }}
+        <h3 class="font-semibold mt-1">{{ .Title }}</h3>
+        <p class="text-sm text-gray-500 mt-2">{{ .RawSummary | plainify | truncate 110 }}</p>
+        <a href="{{ .RelPermalink }}" class="text-indigo-600 text-sm font-medium mt-3 inline-block">Đọc thêm →</a>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section id="lien-he" class="max-w-6xl mx-auto px-4 py-16">
+  <h2 class="text-2xl font-bold text-indigo-600 mb-4">Liên hệ</h2>
+  <p class="text-gray-700">{{ .Site.Params.company }}</p>
+  <p class="mt-2 text-gray-600">{{ .Site.Params.address }}</p>
+  <p class="mt-1 text-gray-600">ĐT: {{ .Site.Params.phone }} · Email: {{ .Site.Params.email }}</p>
+</section>
+{{ end }}
